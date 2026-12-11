@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- AUEB-WEB-2026 -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Διαχείριση μελών | Βιβλιοθήκη</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <p class="brand">ΒΙΒΛΙΟΘΗΚΗ</p>
+      <h1>Διαχείριση μελών</h1>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Προσθήκη μέλους</h2>
+      <form id="member-form" novalidate>
+        <div class="fields">
+          <div>
+            <label for="firstName">Όνομα</label>
+            <input id="firstName" required pattern="[Α-Ω]+(?:[ \-][Α-Ω]+)*" aria-describedby="firstName-status">
+            <small id="firstName-status" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="lastName">Επώνυμο</label>
+            <input id="lastName" required pattern="[Α-Ω]+(?:[ \-][Α-Ω]+)*" aria-describedby="lastName-status">
+            <small id="lastName-status" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" required aria-describedby="email-status">
+            <small id="email-status" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="role">Ρόλος</label>
+            <select id="role" required aria-describedby="role-status">
+              <option value="">Επιλέξτε ρόλο</option>
+              <option>Admin</option>
+              <option>User</option>
+            </select>
+            <small id="role-status" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="date">Ημερομηνία εγγραφής</label>
+            <input id="date" type="date" required aria-describedby="date-status">
+            <small id="date-status" aria-live="polite"></small>
+          </div>
+          <div>
+            <label for="password">Κωδικός</label>
+            <input id="password" type="password" required minlength="8" autocomplete="new-password" aria-describedby="password-status password-rules">
+            <small id="password-status" aria-live="polite"></small>
+            <ul id="password-rules" class="rules">
+              <li><span>✘</span> 8 χαρακτήρες</li>
+              <li><span>✘</span> 1 γράμμα</li>
+              <li><span>✘</span> 1 ψηφίο</li>
+              <li><span>✘</span> 1 σύμβολο (!@#$%^&amp;*)</li>
+            </ul>
+          </div>
+          <div>
+            <label for="confirmation">Επιβεβαίωση κωδικού</label>
+            <input id="confirmation" type="password" required autocomplete="new-password" aria-describedby="confirmation-status">
+            <small id="confirmation-status" aria-live="polite"></small>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary" id="save">Προσθήκη μέλους</button>
+          <button type="button" id="cancel" hidden>Ακύρωση</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="list-title">
+      <h2 id="list-title">Μητρώο μελών</h2>
+      <p id="notice" role="status"></p>
+      <div class="filters">
+        <div><label for="search">Αναζήτηση</label><input id="search" type="search" placeholder="Όνομα, επώνυμο ή email"></div>
+        <div><label for="role-filter">Φίλτρο ρόλου</label><select id="role-filter"><option value="">Όλοι</option><option>Admin</option><option>User</option></select></div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Πίνακας μελών">
+        <table>
+          <thead><tr>
+            <th scope="col"><button data-sort="firstName">Όνομα <span aria-hidden="true">↕</span></button></th>
+            <th scope="col">Επώνυμο</th>
+            <th scope="col"><button data-sort="email">Email <span aria-hidden="true">↕</span></button></th>
+            <th scope="col">Ρόλος</th>
+            <th scope="col"><button data-sort="date">Εγγραφή <span aria-hidden="true">↕</span></button></th>
+            <th scope="col">Ενέργειες</th>
+          </tr></thead>
+          <tbody id="members"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">Μητρώο μελών βιβλιοθήκης</footer>
+</body>
+</html>
